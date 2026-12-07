@@ -33,6 +33,7 @@
     
     /* Layout — shared cap so the header, search bar and content column stay flush */
     --content-max: 1300px;
+    --article-max: 960px;
 
     /* Spacing */
     --spacing-xs: 0.25rem;
@@ -421,9 +422,28 @@ body.reading-mode header {
     box-shadow: none;
 }
 
-body.reading-mode .post-layout {
-    max-width: var(--content-max);
-    margin: 0 auto;
+/* Three-column grid: [sidebar | article | mirror spacer]. The two outer
+   columns are equal 1fr tracks, so the article sits exactly in the middle of
+   the screen and the sidebar hugs its left edge. The article column fills up
+   to --article-max first; on narrower screens the left track keeps its
+   230px minimum and the spacer shrinks instead. */
+@media (min-width: 769px) {
+    body.reading-mode .post-layout {
+        display: grid;
+        grid-template-columns: minmax(230px, 1fr) minmax(0, var(--article-max)) minmax(0, 1fr);
+        column-gap: var(--spacing-xl);
+        margin: 0 auto;
+    }
+
+    body.reading-mode .post-sidebar {
+        grid-column: 1;
+        justify-self: end;
+    }
+
+    body.reading-mode .post-layout #articleContent {
+        grid-column: 2;
+        max-width: none;
+    }
 }
 
 /* Hide the list pagination while reading an article */
