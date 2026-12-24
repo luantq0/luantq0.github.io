@@ -660,6 +660,8 @@ html.dark-mode .tag-badge:hover {
     top: var(--spacing-lg);
     max-height: calc(100vh - 4rem);
     overflow-y: auto;
+    /* Scrolling the TOC to its end must not chain into the page scroll */
+    overscroll-behavior: contain;
 }
 
 /* When there's no TOC, shrink the column to the button so it doesn't waste space */
