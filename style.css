@@ -33,7 +33,11 @@
     
     /* Layout — shared cap so the header, search bar and content column stay flush */
     --content-max: 1300px;
-    --article-max: 960px;
+    /* Article column (reading view). Wide enough to give code blocks and images
+       room; prose lines are capped separately at --prose-max for readability. */
+    --article-max: 1040px;
+    /* Comfortable reading measure (~66–75 chars/line). Applied to prose only. */
+    --prose-max: 72ch;
 
     /* Spacing */
     --spacing-xs: 0.25rem;
@@ -754,6 +758,16 @@ html.dark-mode .tag-badge:hover {
     margin-bottom: 0.5rem;
     color: var(--text-primary);
     font-weight: 600;
+}
+
+/* Keep reading lines at a comfortable length: cap prose at --prose-max while
+   code blocks, images and tables still use the full article width (set above).
+   Block elements stay left-aligned, so prose and code share a left edge. */
+#articleContent p,
+#articleContent ul,
+#articleContent ol,
+#articleContent blockquote {
+    max-width: var(--prose-max);
 }
 
 #articleContent p {
