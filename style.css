@@ -140,6 +140,23 @@ html.dark-mode body::after {
     pointer-events: none;
 }
 
+/* Respect the OS "reduce motion" setting: stop the continuous background
+   animations and hide the particle canvas (its script also bails out). */
+@media (prefers-reduced-motion: reduce) {
+    body::after {
+        animation: none;
+    }
+
+    .logo-cursor {
+        animation: none;
+        opacity: 1;
+    }
+
+    #bg-canvas {
+        display: none;
+    }
+}
+
 /* ============================================
    HEADER & NAVIGATION
    ============================================ */

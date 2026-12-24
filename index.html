@@ -122,9 +122,22 @@
     // Floating particle background
     (function() {
         const canvas = document.getElementById('bg-canvas');
+        // Respect reduced-motion: skip the animation entirely (canvas is also
+        // hidden via CSS, so nothing renders and no rAF loop runs).
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
         const ctx = canvas.getContext('2d');
         let particles = [];
         let mouse = { x: -9999, y: -9999 };
+
+        // Fewer particles on small screens: the connection pass is O(n²), so
+        // capping the count keeps phones/laptops from burning CPU and battery.
+        function particleCount() {
+            const w = window.innerWidth;
+            if (w < 768) return 40;
+            if (w < 1200) return 75;
+            return 120;
+        }
 
         function resize() {
             canvas.width = window.innerWidth;
@@ -149,7 +162,7 @@
 
         function init() {
             resize();
-            particles = Array.from({ length: 120 }, makeParticle);
+            particles = Array.from({ length: particleCount() }, makeParticle);
         }
 
         function draw() {

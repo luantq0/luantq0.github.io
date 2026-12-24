@@ -294,7 +294,7 @@ const Pagination = {
                 if (page !== STATE.currentPage) {
                     STATE.currentPage = page;
                     HomeView.renderPage();
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    window.scrollTo({ top: 0, behavior: Helpers.scrollBehavior() });
                 }
             });
         });
@@ -656,6 +656,13 @@ const Helpers = {
             .replace(/[^\w\s-]/g, '')
             .replace(/\s+/g, '-')
             .replace(/-+/g, '-') || 'section';
+    },
+
+    // 'auto' when the user asked the OS to reduce motion, else 'smooth'
+    scrollBehavior() {
+        return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto'
+            : 'smooth';
     }
 };
 
@@ -701,7 +708,7 @@ const TOC = {
                 // Prevent the hash router from treating the anchor as a route
                 e.preventDefault();
                 const target = document.getElementById(link.dataset.target);
-                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (target) target.scrollIntoView({ behavior: Helpers.scrollBehavior(), block: 'start' });
             });
         });
     },
